@@ -1,0 +1,72 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Runs trained on this input data
+-------------------------------
+8 of 8 runs carry the data_sha256 tag 749c90d720360a42, the fingerprint of the file loaded above
+
+MLflow experiments (tracking store 03_mlflow/mlflow.db)
+-------------------------------------------------------
+ No.                    experiment  runs           first_run            last_run
+   1           traffic-volume-lstm     1 2026-12-11 02:59:31 2026-12-11 02:59:31
+   2 traffic-patterns-unsupervised     1 2026-12-11 02:58:47 2026-12-11 02:58:47
+   3     proxy-risk-classification     3 2026-12-11 02:58:18 2026-12-11 02:58:29
+   4     traffic-volume-regression     3 2026-12-11 02:57:36 2026-12-11 02:58:14
+
+Training runs (MAE in vehicles/hour)
+------------------------------------
+ No.                    experiment                              run_name   status  val_mae  test_mae  test_r2  val_roc_auc  test_roc_auc  test_f1  kmeans_silhouette git_commit
+   1           traffic-volume-lstm                 lstm-next-hour-volume FINISHED      NaN  157.6805   0.9853          NaN           NaN      NaN                NaN     no-git
+   2 traffic-patterns-unsupervised          kmeans-and-association-rules FINISHED      NaN       NaN      NaN          NaN           NaN      NaN             0.2666     no-git
+   3     proxy-risk-classification    classification-logistic_regression FINISHED      NaN       NaN      NaN       0.9971        0.9957   0.9127                NaN     no-git
+   4     proxy-risk-classification          classification-random_forest FINISHED      NaN       NaN      NaN       0.9992        0.9977   0.9347                NaN     no-git
+   5     proxy-risk-classification classification-hist_gradient_boosting FINISHED      NaN       NaN      NaN       0.9995        0.9979   0.9380                NaN     no-git
+   6     traffic-volume-regression          regression-linear_regression FINISHED 803.8260  802.9746   0.7338          NaN           NaN      NaN                NaN     no-git
+   7     traffic-volume-regression              regression-random_forest FINISHED 218.9856  235.1190   0.9599          NaN           NaN      NaN                NaN     no-git
+   8     traffic-volume-regression     regression-hist_gradient_boosting FINISHED 221.5524  234.8318   0.9607          NaN           NaN      NaN                NaN     no-git
+
+Registered model versions (validation/test score: MAE for the regressor, ROC AUC for the classifier)
+----------------------------------------------------------------------------------------------------
+ No.                    model  version  aliases              algorithm  val_score  test_score             created git_commit
+   1    proxy-risk-classifier        1 baseline    logistic_regression     0.9971      0.9957 2026-12-11 02:58:20     no-git
+   2    proxy-risk-classifier        2                   random_forest     0.9992      0.9977 2026-12-11 02:58:27     no-git
+   3    proxy-risk-classifier        3 champion hist_gradient_boosting     0.9995      0.9979 2026-12-11 02:58:31     no-git
+   4 traffic-volume-regressor        1 baseline      linear_regression   803.8260    802.9746 2026-12-11 02:57:40     no-git
+   5 traffic-volume-regressor        2 champion          random_forest   218.9856    235.1190 2026-12-11 02:58:08     no-git
+   6 traffic-volume-regressor        3          hist_gradient_boosting   221.5524    234.8318 2026-12-11 02:58:16     no-git
+
+Aliases used by the API and recommender
+---------------------------------------
+ No.                    model  aliases  version              algorithm
+   1    proxy-risk-classifier baseline        1    logistic_regression
+   2    proxy-risk-classifier champion        3 hist_gradient_boosting
+   3 traffic-volume-regressor baseline        1      linear_regression
+   4 traffic-volume-regressor champion        2          random_forest
+
+Version notes
+-------------
+proxy-risk-classifier v1: logistic_regression; validation ROC AUC 0.9971; threshold 0.44; settings {'C': 0.1}
+proxy-risk-classifier v2: random_forest; validation ROC AUC 0.9992; threshold 0.39; settings {'min_samples_leaf': 2}
+proxy-risk-classifier v3: hist_gradient_boosting; validation ROC AUC 0.9995; threshold 0.46; settings {'learning_rate': 0.05, 'max_leaf_nodes': 31}
+traffic-volume-regressor v1: linear_regression; validation MAE 803.8; settings defaults
+traffic-volume-regressor v2: random_forest; validation MAE 219.0; settings {'min_samples_leaf': 10}
+traffic-volume-regressor v3: hist_gradient_boosting; validation MAE 221.6; settings {'learning_rate': 0.05, 'max_leaf_nodes': 31}
+
+Before promoting for real use
+-----------------------------
+6 model version(s) were trained outside a clean git commit (no-git); commit the code and retrain first
+
+Files written
+-------------
+ No.                           file
+   1     03_mlflow/runs_summary.csv
+   2 03_mlflow/registry_summary.csv
+   3    03_mlflow/MODEL_VERSIONS.md

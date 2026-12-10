@@ -1,0 +1,125 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Coverage by year (share of hours present)
+-----------------------------------------
+ No.  year  hours_present  hours_in_period  coverage_pct
+   1  2012           2103             2175          96.7
+   2  2013           7294             8760          83.3
+   3  2014           4501             8760          51.4
+   4  2015           3593             8760          41.0
+   5  2016           7838             8784          89.2
+   6  2017           8713             8760          99.5
+   7  2018           6533             6552          99.7
+
+Gaps longer than a week
+-----------------------
+data resumes 2013-11-06 04:00:00 after 10 days; data resumes 2015-06-11 20:00:00 after 308 days
+
+Rare conditions
+---------------
+53 holiday days in six years; rarest weather types: Fog (724 hours), Drizzle (338 hours), Smoke (20 hours), Squall (4 hours); 82.0% of hours have weather that can never be high-risk
+
+Proxy label under other weather definitions
+-------------------------------------------
+ No.                                                             definition  positive_rate_pct  positives  overlap_with_project_label_pct
+   1 Project definition (Thunderstorm, Snow, Squall, Smoke + Fog/Mist/Haze)               7.96       3231                           100.0
+   2                   Narrow: Thunderstorm and Squall only + Fog/Mist/Haze               4.76       1933                            59.8
+   3                   No snow: Thunderstorm, Squall, Smoke + Fog/Mist/Haze               4.76       1933                            59.8
+   4                                             Wide: add Rain and Drizzle              14.25       5782                            55.9
+   5                              Fog only as low visibility (no Mist/Haze)               4.93       2001                            61.9
+   6                        Quartiles from whole data (as the brief's code)               7.82       3174                            98.2
+
+Weather-blind test of the proxy classifier (test year)
+------------------------------------------------------
+ No.                                features  n_features  test_roc_auc  test_f1_at_0.5
+   1                            all features          29        0.9979          0.9380
+   2 time and holiday only (weather removed)          11        0.8354          0.0554
+
+Volume model error by group (test year, MAE in vehicles/hour)
+-------------------------------------------------------------
+ No.   dimension         group  hours   mae  relative_error_pct  bias_mean_pred_minus_actual  mae_vs_overall
+   1    Day type       Holiday    263 538.0                20.9                         94.9             2.3
+   2    Day type       Weekday   5962 202.3                 5.6                        -16.3             0.9
+   3    Day type       Weekend   2508 281.5                10.5                        -51.7             1.2
+   4     Weather         Clear   3067 218.3                 7.4                        -28.2             0.9
+   5     Weather        Clouds   2772 225.2                 5.8                        -65.5             1.0
+   6     Weather       Drizzle     77 187.5                 5.2                        -84.6             0.8
+   7     Weather           Fog    156 168.6                 6.5                        -93.5             0.7
+   8     Weather          Haze    207 244.6                 7.5                        -82.5             1.0
+   9     Weather          Mist    453 151.2                 5.2                        -44.0             0.6
+  10     Weather         Other      2 116.8                 2.6                        116.8             0.5
+  11     Weather          Rain    897 186.5                 5.3                        -27.5             0.8
+  12     Weather          Snow    801 461.6                15.4                        156.9             2.0
+  13     Weather  Thunderstorm    301 206.6                 6.4                         77.0             0.9
+  14      Season        Autumn   2180 229.9                 6.8                        -97.9             1.0
+  15      Season        Spring   2196 236.7                 7.0                         37.2             1.0
+  16      Season        Summer   2203 174.9                 5.2                         -2.4             0.7
+  17      Season        Winter   2154 300.3                 9.5                        -30.0             1.3
+  18 Time of day AM peak 06-09   1455 308.3                 6.9                          1.4             1.3
+  19 Time of day Evening 19-23   1825 260.5                10.2                        -40.2             1.1
+  20 Time of day  Midday 10-14   1825 252.0                 5.4                        -13.8             1.1
+  21 Time of day   Night 00-05   2171  86.0                10.3                        -14.4             0.4
+  22 Time of day PM peak 15-18   1457 331.4                 6.4                        -50.7             1.4
+  23 Temperature     -10 to 0C   1933 328.0                10.7                         -3.9             1.4
+  24 Temperature      0 to 15C   2570 209.2                 6.1                        -80.7             0.9
+  25 Temperature     above 15C   3295 182.3                 5.2                          3.0             0.8
+  26 Temperature    below -10C    935 300.5                10.2                          3.5             1.3
+
+Proxy classifier by group (test year)
+-------------------------------------
+ No.   dimension         group  hours  proxy_positives  recall  precision                                                note
+   1     Weather         Clear   3067                0     NaN        NaN label can never be 1 (weather not in the risk list)
+   2     Weather        Clouds   2772                0     NaN        NaN label can never be 1 (weather not in the risk list)
+   3     Weather       Drizzle     77                0     NaN        NaN label can never be 1 (weather not in the risk list)
+   4     Weather           Fog    156               50   0.960      1.000                                                    
+   5     Weather          Haze    207              111   0.901      0.990                                                    
+   6     Weather          Mist    453              188   0.963      1.000                                                    
+   7     Weather          Rain    897                0     NaN        NaN label can never be 1 (weather not in the risk list)
+   8     Weather         Smoke      2                2   1.000      1.000                                                    
+   9     Weather          Snow    801              368   0.954      0.858                                                    
+  10     Weather  Thunderstorm    301              148   0.980      0.924                                                    
+  11 Time of day AM peak 06-09   1455              325   0.988      0.976                                                    
+  12 Time of day Evening 19-23   1825               27   0.370      0.400                                                    
+  13 Time of day  Midday 10-14   1825              310   0.961      0.925                                                    
+  14 Time of day   Night 00-05   2171                0     NaN        NaN                 no proxy positives in the test year
+  15 Time of day PM peak 15-18   1457              205   0.966      0.892                                                    
+
+Training time, energy and CO2 (one full training pass)
+------------------------------------------------------
+ No.                                                model  train_seconds  energy_wh  co2_g
+   1                 Volume regression: linear_regression           0.03      0.000  0.000
+   2                     Volume regression: random_forest           8.73      0.058  0.024
+   3            Volume regression: hist_gradient_boosting           2.09      0.014  0.006
+   4       Proxy-risk classification: logistic_regression           0.06      0.000  0.000
+   5             Proxy-risk classification: random_forest           1.12      0.007  0.003
+   6    Proxy-risk classification: hist_gradient_boosting           0.75      0.005  0.002
+   7 Next hour: gradient boosting + lags (SHAP surrogate)           0.92      0.006  0.002
+   8                     Next hour: LSTM (24-hour window)          16.84      0.112  0.046
+   9                       TOTAL (one full training pass)          30.50      0.200  0.080
+
+Footprint assumptions
+---------------------
+2 CPU cores at 12 W each; grid intensity 0.41 kg CO2 per kWh (roughly Singapore's grid average)
+
+Files written
+-------------
+ No.                                                            file
+   1       07_responsible_ai_report/evidence/classifier_by_group.csv
+   2          07_responsible_ai_report/evidence/coverage_by_year.csv
+   3          07_responsible_ai_report/evidence/coverage_by_year.png
+   4         07_responsible_ai_report/evidence/fairness_summary.json
+   5         07_responsible_ai_report/evidence/label_sensitivity.csv
+   6 07_responsible_ai_report/evidence/regression_error_by_group.csv
+   7 07_responsible_ai_report/evidence/regression_error_by_group.png
+   8        07_responsible_ai_report/evidence/training_footprint.csv
+   9        07_responsible_ai_report/evidence/weather_blind_test.csv
+  10            07_responsible_ai_report/evidence/weather_counts.csv

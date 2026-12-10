@@ -1,0 +1,66 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Reports built from this input data
+----------------------------------
+yes: the data audit's SHA-256 matches the file loaded above
+
+Sections gathered into report_data.json
+---------------------------------------
+ No.              section  items
+   1            generated      1
+   2                audit     13
+   3        t1_regression      3
+   4    t1_classification      3
+   5            t2_kmeans      7
+   6          t2_k_search      9
+   7         t2_rules_top     16
+   8       t2_rules_total      1
+   9                   t3      8
+  10              t3_perm     18
+  11       t3_shap_volume     29
+  12         t3_shap_risk     29
+  13         t3_shap_next     15
+  14          mlflow_runs      8
+  15      mlflow_registry      6
+  16             backtest      2
+  17           monitoring     11
+  18    monitoring_months     12
+  19               faults      3
+  20             fairness      7
+  21           simulation      1
+  22                cards      2
+  23            threshold      2
+  24 recommender_examples      3
+
+Headline numbers quoted in the reports
+--------------------------------------
+ No.                         task                                                        result
+   1         1. Volume regression         random_forest: test MAE 235.1 vehicles/hour, R² 0.960
+   2 1. Proxy-risk classification          hist_gradient_boosting: test ROC AUC 0.998, F1 0.938
+   3                   2. K-means                                                    7 clusters
+   4         2. Association rules                                       46 rules, top lift 3.80
+   5                      3. LSTM          next-hour MAE 157.7 vs 567.8 for same hour yesterday
+   6                    4. MLflow                                      8 runs, 6 model versions
+   7               5. Recommender       daytime back-test 15.9% less traffic than a random hour
+   8                6. Monitoring latest month PASS; 4 of 12 months ALERT; 3 of 3 faults caught
+   9                  7. Fairness     relative error: holidays 20.9%, snow 15.4%, weekdays 5.6%
+
+Recommender examples used in the report
+---------------------------------------
+- Weekday in March, clear, 09:00-16:00: For a weekday journey in March, consider travelling between 10:00 and 11:00, when the corridor typically carries about 4,576 vehicles an hour, roughly 30% less than the busiest option (16:00-17:00, about 6,558). If that does not suit, 11:00-12:00 or 12:00-13:00 are the next quietest.
+- Weekday in January, snow, 06:00-21:00: For a weekday journey in January with snow, consider travelling between 21:00 and 22:00, when the corridor typically carries about 2,339 vehicles an hour, roughly 60% less than the busiest option (16:00-17:00, about 5,815). If that does not suit, 20:00-21:00 or 19:00-20:00 are the next quietest. If you need to travel during the day, 10:00-11:00 is the quietest daytime slot (about 4,139 vehicles an hour). With snow, the busy hours (06:00, 07:00, 08:00, 09:00, 10:00, 11:00...) match our high-risk proxy (heavy traffic in poor weather), so allow extra time. This is not an accident forecast.
+- Saturday in July, clear, 2-hour trip: For a Saturday journey in July, consider travelling between 06:00 and 08:00, when the corridor typically carries about 1,605 vehicles an hour, roughly 60% less than the busiest option (13:00-15:00, about 4,000). If that does not suit, 21:00-23:00 or 08:00-10:00 are the next quietest. If you need to travel during the day, 09:00-11:00 is the quietest daytime slot (about 3,167 vehicles an hour).
+
+Files written
+-------------
+ No.                                      file
+   1 07_responsible_ai_report/report_data.json

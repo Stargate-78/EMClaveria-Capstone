@@ -1,0 +1,57 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Shared feature set
+------------------
+29 features: hour, day_of_week, month, is_weekend, is_holiday, hour_sin, hour_cos, dow_sin, dow_cos, month_sin, month_cos, temp_c, rain_log, snow_1h, clouds_all, is_precipitation, is_low_visibility, is_freezing, weather_severity, weather_Clear, weather_Clouds, weather_Drizzle, weather_Fog, weather_Haze, weather_Mist, weather_Rain, weather_Snow, weather_Thunderstorm, weather_Other
+
+Volume regression: validation and test-year results (MAE and RMSE in vehicles/hour)
+-----------------------------------------------------------------------------------
+ No.              algorithm version                                        params  val_mae  test_mae  test_rmse  test_r2  fit_seconds  champion
+   1      linear_regression       1                                            {}  803.826   802.975   1020.266    0.734        0.033     False
+   2          random_forest       2                      {"min_samples_leaf": 10}  218.986   235.119    395.790    0.960        8.730      True
+   3 hist_gradient_boosting       3 {"learning_rate": 0.05, "max_leaf_nodes": 31}  221.552   234.832    392.081    0.961        2.093     False
+
+Proxy-risk classification: validation and test-year results
+-----------------------------------------------------------
+ No.              algorithm version  threshold  val_roc_auc  test_accuracy  test_precision  test_recall  test_f1  test_roc_auc  test_tuned_f1  champion
+   1    logistic_regression       1       0.44       0.9971         0.9826          0.9086       0.9170   0.9127        0.9957         0.9211     False
+   2          random_forest       2       0.39       0.9992         0.9869          0.9283       0.9412   0.9347        0.9977         0.9419     False
+   3 hist_gradient_boosting       3       0.46       0.9995         0.9875          0.9249       0.9516   0.9380        0.9979         0.9371      True
+
+Champions (chosen on validation) and MLflow registry
+----------------------------------------------------
+ No.                      task         registered_model               champion version baseline_version
+   1         volume regression traffic-volume-regressor          random_forest       2                1
+   2 proxy-risk classification    proxy-risk-classifier hist_gradient_boosting       3                1
+
+Files written
+-------------
+ No.                                                         file
+   1               02_models/artifacts/classifier_champion.joblib
+   2 02_models/artifacts/classifier_hist_gradient_boosting.joblib
+   3    02_models/artifacts/classifier_logistic_regression.joblib
+   4          02_models/artifacts/classifier_random_forest.joblib
+   5           02_models/artifacts/next_hour_gbm_surrogate.joblib
+   6                02_models/artifacts/regressor_champion.joblib
+   7  02_models/artifacts/regressor_hist_gradient_boosting.joblib
+   8       02_models/artifacts/regressor_linear_regression.joblib
+   9           02_models/artifacts/regressor_random_forest.joblib
+  10               02_models/artifacts/model_card_classifier.json
+  11                02_models/artifacts/model_card_regressor.json
+  12                02_models/artifacts/classifier_threshold.json
+  13                  02_models/results/t1_regression_results.csv
+  14              02_models/results/t1_classification_results.csv
+  15            02_models/figures/t1_classification_confusion.png
+  16                  02_models/figures/t1_classification_roc.png
+  17            02_models/figures/t1_regression_error_by_hour.png
+  18           02_models/figures/t1_regression_pred_vs_actual.png
+  19              02_models/figures/t1_regression_sample_week.png

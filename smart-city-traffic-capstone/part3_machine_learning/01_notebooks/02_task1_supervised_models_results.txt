@@ -1,0 +1,86 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+First five rows of the input data
+---------------------------------
+  holiday    temp  rain_1h  snow_1h  clouds_all weather_main weather_description            date_time  traffic_volume
+0     NaN  288.28      0.0      0.0          40       Clouds    scattered clouds  2012-10-02 09:00:00            5545
+1     NaN  289.36      0.0      0.0          75       Clouds       broken clouds  2012-10-02 10:00:00            4516
+2     NaN  289.58      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 11:00:00            4767
+3     NaN  290.13      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 12:00:00            5026
+4     NaN  291.14      0.0      0.0          75       Clouds       broken clouds  2012-10-02 13:00:00            4918
+
+Shared feature set
+------------------
+ No.              feature
+   1                 hour
+   2          day_of_week
+   3                month
+   4           is_weekend
+   5           is_holiday
+   6             hour_sin
+   7             hour_cos
+   8              dow_sin
+   9              dow_cos
+  10            month_sin
+  11            month_cos
+  12               temp_c
+  13             rain_log
+  14              snow_1h
+  15           clouds_all
+  16     is_precipitation
+  17    is_low_visibility
+  18          is_freezing
+  19     weather_severity
+  20        weather_Clear
+  21       weather_Clouds
+  22      weather_Drizzle
+  23          weather_Fog
+  24         weather_Haze
+  25         weather_Mist
+  26         weather_Rain
+  27         weather_Snow
+  28 weather_Thunderstorm
+  29        weather_Other
+
+Task 1 volume regression results
+--------------------------------
+ No.              algorithm  version  val_mae  test_mae  test_rmse  test_r2  fit_seconds  champion
+   1      linear_regression        1  803.826   802.975   1020.266    0.734        0.039     False
+   2          random_forest        2  218.986   235.119    395.790    0.960        7.945      True
+   3 hist_gradient_boosting        3  221.552   234.832    392.081    0.961        2.745     False
+
+Chart: predicted vs actual volume, three algorithms (test year)
+---------------------------------------------------------------
+[chart: 02_models/figures/t1_regression_pred_vs_actual.png]
+
+Chart: one test week, actual vs predicted volume
+------------------------------------------------
+[chart: 02_models/figures/t1_regression_sample_week.png]
+
+Chart: volume error by hour of day
+----------------------------------
+[chart: 02_models/figures/t1_regression_error_by_hour.png]
+
+Task 1 proxy-risk classification results
+----------------------------------------
+ No.              algorithm  threshold  test_accuracy  test_precision  test_recall  test_f1  test_roc_auc  test_tuned_f1  champion
+   1    logistic_regression       0.44          0.983           0.909        0.917    0.913         0.996          0.921     False
+   2          random_forest       0.39          0.987           0.928        0.941    0.935         0.998          0.942     False
+   3 hist_gradient_boosting       0.46          0.988           0.925        0.952    0.938         0.998          0.937      True
+
+Chart: ROC curves, proxy-risk classifiers
+-----------------------------------------
+[chart: 02_models/figures/t1_classification_roc.png]
+
+Chart: confusion matrix, champion proxy-risk classifier
+-------------------------------------------------------
+[chart: 02_models/figures/t1_classification_confusion.png]

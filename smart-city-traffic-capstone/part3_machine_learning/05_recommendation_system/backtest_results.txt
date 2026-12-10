@@ -1,0 +1,50 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Method
+------
+For every complete test-year day (1 Oct 2017 to 30 Sep 2018) the recommender picked the quietest 1-hour departure from the date, holiday flag and that day's main weather; the ACTUAL volume in that hour is compared with a random hour in the same range and with the best hour in hindsight
+
+Back-test results (actual vehicles/hour, test-year average)
+-----------------------------------------------------------
+ No.                  scenario  days  mean_actual_at_recommended  mean_actual_random_hour  mean_actual_best_hour  reduction_vs_random_pct  share_in_quietest_3_hours_pct
+   1      any time 06:00-21:00   362                        2245                     4430                   2188                     49.3                           98.6
+   2 daytime 09:00-16:00 start   363                        4072                     4843                   4045                     15.9                           99.4
+
+Reduction vs a random hour, by day type
+---------------------------------------
+ No.                  scenario day_type  days  reduction_vs_random_pct
+   1      any time 06:00-21:00  holiday    11                     43.3
+   2      any time 06:00-21:00  weekday   247                     44.0
+   3      any time 06:00-21:00  weekend   104                     67.5
+   4 daytime 09:00-16:00 start  holiday    11                     22.1
+   5 daytime 09:00-16:00 start  weekday   247                     13.3
+   6 daytime 09:00-16:00 start  weekend   105                     23.1
+
+Most often recommended departure hours (any time 06:00-21:00)
+-------------------------------------------------------------
+ No. recommended_hour  days
+   1            21:00   255
+   2            06:00   107
+
+Most often recommended departure hours (daytime 09:00-16:00 start)
+------------------------------------------------------------------
+ No. recommended_hour  days
+   1            10:00   252
+   2            09:00   111
+
+Files written
+-------------
+ No.                                                file
+   1      05_recommendation_system/backtest_summary.json
+   2 05_recommendation_system/backtest_daily_anytime.csv
+   3 05_recommendation_system/backtest_daily_daytime.csv
+   4         05_recommendation_system/backtest_chart.png

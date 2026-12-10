@@ -1,0 +1,65 @@
+$ python 04_cli_app/traffic_cli.py lookup --when "2017-06-14 08:00"
+Traffic at 2017-06-14 08:00
+
+No.  Measure                  Value
+---  -----------------------  --------------------------------
+1    Time                     2017-06-14 08:00 (Wednesday)
+2    Traffic volume           5,629 vehicles
+3    Congestion level         High
+4    Weather                  Rain, 19.6 C
+5    Rain / snow in the hour  0.00 mm / 0.00 mm
+6    Holiday                  none
+7    Usual at 08:00           5,503 vehicles (weekday average)
+
+$ python 04_cli_app/traffic_cli.py peaks --day weekday --top 5
+Busiest 5 hours on weekdays (Mon-Fri)
+
+No.  Hour   Average vehicles  Hours rated High  Records
+---  -----  ----------------  ----------------  -------
+1    16:00  6,189             92.9%             1,423
+2    07:00  6,030             91.3%             1,475
+3    17:00  5,785             90.3%             1,371
+4    15:00  5,593             90.3%             1,388
+5    08:00  5,503             87.3%             1,478
+
+$ python 04_cli_app/traffic_cli.py weather --type Snow
+Traffic in Snow weather
+
+No.  Measure                          Value
+---  -------------------------------  -------------------------
+1    Records                          2,875 (6.0% of all hours)
+2    Average traffic                  3,016 vehicles per hour
+3    All-weather average              3,260 vehicles per hour
+4    Difference                       -243 vehicles per hour
+5    Hours rated Low / Medium / High  27.0% / 54.6% / 18.4%
+6    Average temperature              -5.2 C
+Note: weather types occur at different times of day, so this is not a weather effect.
+
+$ python 04_cli_app/traffic_cli.py range --start 2016-12-20 --end 2016-12-31
+Traffic from 2016-12-20 to 2016-12-31
+
+No.  Measure                          Value
+---  -------------------------------  ---------------------------------
+1    Records                          357
+2    Average traffic                  2,891 vehicles per hour
+3    Busiest hour                     2016-12-22 16:00 (6,180 vehicles)
+4    Quietest hour                    2016-12-25 04:00 (113 vehicles)
+5    Hours rated Low / Medium / High  24.4% / 60.2% / 15.4%
+6    Holiday records                  27
+
+$ python 04_cli_app/traffic_cli.py plan --day fri --from 6 --to 20
+Quietest 3 hours between 06:00 and 20:00 on Fridays
+
+No.  Hour   Average vehicles  Hours rated High
+---  -----  ----------------  ----------------
+1    20:00  3,041             0.0%
+2    19:00  3,617             0.0%
+3    10:00  4,575             9.6%
+
+$ python 04_cli_app/traffic_cli.py lookup --when "2017-13-45"
+2026-12-10 15:24:26,568 | ERROR   | traffic_cli | '2017-13-45' is not a valid date and time. Use YYYY-MM-DD HH:MM, for example 2017-06-14 08:00
+(exit code 1)
+
+$ python 04_cli_app/traffic_cli.py peaks --day funday
+2026-12-10 15:24:26,853 | ERROR   | traffic_cli | 'funday' is not a day. Use one of: mon, tue, wed, thu, fri, sat, sun, weekday, weekend or all
+(exit code 1)

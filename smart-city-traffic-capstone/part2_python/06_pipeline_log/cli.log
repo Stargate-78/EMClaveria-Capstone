@@ -1,0 +1,19 @@
+2026-12-10 15:24:24,561 | INFO    | traffic_cli | Command: lookup | arguments: when=2017-06-14 08:00
+2026-12-10 15:24:24,689 | INFO    | traffic_cli | Loaded 48187 rows x 48 columns from /part2_python/data/processed/traffic_features.csv
+2026-12-10 15:24:24,694 | INFO    | traffic_cli | Command lookup finished
+2026-12-10 15:24:24,934 | INFO    | traffic_cli | Command: peaks | arguments: day=weekday, top=5
+2026-12-10 15:24:25,059 | INFO    | traffic_cli | Loaded 48187 rows x 48 columns from /part2_python/data/processed/traffic_features.csv
+2026-12-10 15:24:25,072 | INFO    | traffic_cli | Command peaks finished
+2026-12-10 15:24:25,312 | INFO    | traffic_cli | Command: weather | arguments: type=Snow
+2026-12-10 15:24:25,437 | INFO    | traffic_cli | Loaded 48187 rows x 48 columns from /part2_python/data/processed/traffic_features.csv
+2026-12-10 15:24:25,443 | INFO    | traffic_cli | Command weather finished
+2026-12-10 15:24:25,679 | INFO    | traffic_cli | Command: range | arguments: start=2016-12-20, end=2016-12-31
+2026-12-10 15:24:25,816 | INFO    | traffic_cli | Loaded 48187 rows x 48 columns from /part2_python/data/processed/traffic_features.csv
+2026-12-10 15:24:25,820 | INFO    | traffic_cli | Command range finished
+2026-12-10 15:24:26,113 | INFO    | traffic_cli | Command: plan | arguments: day=fri, from_hour=6, to_hour=20, top=3
+2026-12-10 15:24:26,271 | INFO    | traffic_cli | Loaded 48187 rows x 48 columns from /part2_python/data/processed/traffic_features.csv
+2026-12-10 15:24:26,279 | INFO    | traffic_cli | Command plan finished
+2026-12-10 15:24:26,567 | INFO    | traffic_cli | Command: lookup | arguments: when=2017-13-45
+2026-12-10 15:24:26,568 | ERROR   | traffic_cli | '2017-13-45' is not a valid date and time. Use YYYY-MM-DD HH:MM, for example 2017-06-14 08:00
+2026-12-10 15:24:26,853 | INFO    | traffic_cli | Command: peaks | arguments: day=funday, top=5
+2026-12-10 15:24:26,853 | ERROR   | traffic_cli | 'funday' is not a day. Use one of: mon, tue, wed, thu, fri, sat, sun, weekday, weekend or all

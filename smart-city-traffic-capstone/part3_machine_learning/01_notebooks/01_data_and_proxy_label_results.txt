@@ -1,0 +1,64 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+First five rows of the input data
+---------------------------------
+  holiday    temp  rain_1h  snow_1h  clouds_all weather_main weather_description            date_time  traffic_volume
+0     NaN  288.28      0.0      0.0          40       Clouds    scattered clouds  2012-10-02 09:00:00            5545
+1     NaN  289.36      0.0      0.0          75       Clouds       broken clouds  2012-10-02 10:00:00            4516
+2     NaN  289.58      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 11:00:00            4767
+3     NaN  290.13      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 12:00:00            5026
+4     NaN  291.14      0.0      0.0          75       Clouds       broken clouds  2012-10-02 13:00:00            4918
+
+Size of the raw input
+---------------------
+Raw rows: 48,204. Distinct hours: 40,575. Some hours appear several times, once per weather type reported.
+
+Data cleaning audit
+-------------------
+                                                                                     value
+raw_rows                                                                             48204
+exact_duplicates_dropped                                                                17
+temp_zero_fixed                                                                         10
+rain_capped                                                                              1
+zero_volume_rows_kept                                                                    2
+hourly_rows                                                                          40575
+data_sha256               749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e
+
+Congestion thresholds (vehicles/hour): training period vs whole data
+--------------------------------------------------------------------
+    training period  whole data
+q1           1204.0      1248.0
+q2           3339.0      3427.0
+q3           4932.0      4952.0
+
+Hours and proxy high-risk rate by split
+---------------------------------------
+ No. split  hours  high_risk_rate               start                 end
+   1 train  25329           0.072 2012-10-02 09:00:00 2016-12-31 23:00:00
+   2 valid   6513           0.081 2017-01-01 00:00:00 2017-09-30 23:00:00
+   3  test   8733           0.099 2017-10-01 00:00:00 2018-09-30 23:00:00
+
+Hours by weather type and congestion level, with proxy high-risk hours
+----------------------------------------------------------------------
+congestion_category   Low  Medium  High  Severe  high_risk_hours
+weather_main                                                    
+Clear                3813    3483  3086    2982                0
+Clouds               2773    3483  4456    4411                0
+Drizzle                93      81    76      88                0
+Fog                   317     161    66     180              246
+Haze                  152     197   261     229              490
+Mist                  748     448   244     496              740
+Rain                 1004    1043  1188    1199                0
+Smoke                   5       5     6       4               10
+Snow                  762     726   783     515             1298
+Squall                  2       1     1       0                1
+Thunderstorm          293     268   227     219              446

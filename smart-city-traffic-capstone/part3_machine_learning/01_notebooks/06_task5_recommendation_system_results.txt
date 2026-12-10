@@ -1,0 +1,63 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+First five rows of the input data
+---------------------------------
+  holiday    temp  rain_1h  snow_1h  clouds_all weather_main weather_description            date_time  traffic_volume
+0     NaN  288.28      0.0      0.0          40       Clouds    scattered clouds  2012-10-02 09:00:00            5545
+1     NaN  289.36      0.0      0.0          75       Clouds       broken clouds  2012-10-02 10:00:00            4516
+2     NaN  289.58      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 11:00:00            4767
+3     NaN  290.13      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 12:00:00            5026
+4     NaN  291.14      0.0      0.0          75       Clouds       broken clouds  2012-10-02 13:00:00            4918
+
+Example recommendations
+-----------------------
+For a weekday journey in March, consider travelling between 10:00 and 11:00, when the corridor typically carries about 4,576 vehicles an hour, roughly 30% less than the busiest option (16:00-17:00, about 6,558). If that does not suit, 11:00-12:00 or 12:00-13:00 are the next quietest.
+For a weekday journey in January with snow, consider travelling between 21:00 and 22:00, when the corridor typically carries about 2,339 vehicles an hour, roughly 60% less than the busiest option (16:00-17:00, about 5,815). If that does not suit, 20:00-21:00 or 19:00-20:00 are the next quietest. If you need to travel during the day, 10:00-11:00 is the quietest daytime slot (about 4,139 vehicles an hour). With snow, the busy hours (06:00, 07:00, 08:00, 09:00, 10:00, 11:00...) match our high-risk proxy (heavy traffic in poor weather), so allow extra time. This is not an accident forecast.
+For a Sunday journey in October with rain, consider travelling between 08:00 and 09:00, when the corridor typically carries about 1,895 vehicles an hour, roughly 55% less than the busiest option (12:00-13:00, about 4,216). If that does not suit, 20:00-21:00 or 09:00-10:00 are the next quietest. If you need to travel during the day, 09:00-10:00 is the quietest daytime slot (about 2,936 vehicles an hour).
+
+24-hour profile: weekday in January with snow
+---------------------------------------------
+ No.  hour  expected_volume  risk_probability  typical_low  typical_median  typical_high
+   1     0           559.65              0.00       544.00           622.0        704.00
+   2     1           353.16              0.00       339.00           382.0        435.00
+   3     2           286.92              0.00       261.00           288.5        329.75
+   4     3           367.86              0.00       333.50           355.0        381.50
+   5     4           820.92              0.00       787.00           836.0        876.00
+   6     5          2478.30              0.00      2605.00          2746.0       2880.00
+   7     6          5106.83              0.99      5366.00          5601.0       5804.50
+   8     7          5487.88              0.99      5990.50          6364.5       6643.75
+   9     8          5184.76              0.99      5415.25          5789.0       6050.00
+  10     9          4525.09              0.99      4784.00          5061.0       5255.00
+  11    10          4138.55              0.99      4277.00          4482.0       4664.00
+  12    11          4253.29              1.00      4494.00          4725.0       4956.00
+  13    12          4358.58              1.00      4706.00          4934.5       5154.50
+  14    13          4365.12              1.00      4725.00          4945.0       5180.00
+  15    14          4811.37              1.00      5051.50          5284.5       5507.50
+  16    15          5252.15              1.00      5518.25          5741.0       5947.00
+  17    16          5815.05              1.00      6139.00          6390.5       6598.25
+  18    17          5548.91              0.98      5712.00          6015.0       6235.00
+  19    18          4263.17              0.97      4311.50          4566.0       4775.00
+  20    19          3032.13              0.26      3124.00          3362.0       3589.00
+  21    20          2520.91              0.02      2673.25          2892.0       3137.25
+  22    21          2339.11              0.02      2405.50          2682.5       3009.50
+  23    22          1650.15              0.02      1700.00          2025.0       2519.00
+  24    23          1028.38              0.00      1049.00          1222.5       1634.25
+
+Recommender back-test (test year)
+---------------------------------
+ No.                  scenario  days  mean_actual_at_recommended  mean_actual_random_hour  mean_actual_best_hour  reduction_vs_random_pct  share_in_quietest_3_hours_pct
+   1      any time 06:00-21:00   362                        2245                     4430                   2188                     49.3                           98.6
+   2 daytime 09:00-16:00 start   363                        4072                     4843                   4045                     15.9                           99.4
+
+Chart: recommender back-test
+----------------------------
+[chart: 05_recommendation_system/backtest_chart.png]

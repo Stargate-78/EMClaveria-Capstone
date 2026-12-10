@@ -1,0 +1,96 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Windows per split (24 unbroken hours + target)
+----------------------------------------------
+ No. split  windows
+   1 train    14388
+   2 valid     6179
+   3  test     8304
+
+LSTM training
+-------------
+31 epochs in 17 s; best validation MAE 156.1 vehicles/hour (early stopping, patience 5)
+
+Next-hour forecasts on the test year (MAE and RMSE in vehicles/hour)
+--------------------------------------------------------------------
+ No.                                     model     mae     rmse    r2  train_seconds
+   1                   persistence (last hour) 588.710  816.799 0.829            NaN
+   2      seasonal naive (same hour yesterday) 567.829 1027.843 0.730            NaN
+   3 gradient boosting + lags (SHAP surrogate) 147.364  229.807 0.986          0.923
+   4                     LSTM (24-hour window) 157.680  239.925 0.985         16.836
+
+SHAP: next-hour surrogate, top 8 features
+-----------------------------------------
+ No.       feature  mean_abs_shap
+   1          lag1         1321.5
+   2 next_hour_cos          550.9
+   3         lag24          125.1
+   4 next_hour_sin          105.8
+   5          lag2           75.2
+   6        mean24           52.6
+   7          lag3           52.4
+   8  next_dow_sin           27.6
+
+LSTM permutation importance, top 8 (rise in test MAE when shuffled)
+-------------------------------------------------------------------
+ No.         feature  mae_increase
+   1     past_volume        1461.1
+   2   past_hour_sin         392.3
+   3   past_hour_cos         252.0
+   4   next_hour_cos         243.5
+   5   next_hour_sin         194.5
+   6    past_dow_sin          96.4
+   7    past_dow_cos          28.8
+   8 next_is_weekend          22.1
+
+SHAP: Task 1 volume model, top 8 features
+-----------------------------------------
+ No.     feature  mean_abs_shap
+   1    hour_cos         1386.4
+   2        hour          420.9
+   3 day_of_week          279.6
+   4     dow_sin          142.1
+   5    hour_sin          118.6
+   6      temp_c           66.3
+   7  is_holiday           43.4
+   8     dow_cos           43.2
+
+SHAP: Task 1 proxy-risk model, top 8 features (log-odds)
+--------------------------------------------------------
+ No.          feature  mean_abs_shap
+   1 weather_severity          2.809
+   2     weather_Rain          1.060
+   3         hour_cos          0.840
+   4             hour          0.324
+   5      day_of_week          0.147
+   6          dow_sin          0.119
+   7         hour_sin          0.097
+   8  weather_Drizzle          0.083
+
+Files written
+-------------
+ No.                                                       file
+   1                        02_models/artifacts/lstm_traffic.pt
+   2                       02_models/artifacts/lstm_scaler.json
+   3         02_models/artifacts/next_hour_gbm_surrogate.joblib
+   4              02_models/results/t3_next_hour_comparison.csv
+   5                      02_models/results/t3_lstm_history.csv
+   6       02_models/results/t3_lstm_permutation_importance.csv
+   7                          02_models/results/t3_summary.json
+   8       02_models/figures/t3_lstm_permutation_importance.png
+   9                  02_models/figures/t3_lstm_sample_week.png
+  10               02_models/figures/t3_lstm_training_curve.png
+  11           02_models/figures/t3_shap_next_hour_beeswarm.png
+  12  02_models/figures/t3_shap_next_hour_example_waterfall.png
+  13          02_models/figures/t3_shap_task1_risk_beeswarm.png
+  14 02_models/figures/t3_shap_task1_risk_example_waterfall.png
+  15        02_models/figures/t3_shap_task1_volume_beeswarm.png

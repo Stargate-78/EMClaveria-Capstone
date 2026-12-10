@@ -1,0 +1,59 @@
+2026-12-10 15:24:12,746 | INFO    | pipeline | Pipeline started
+2026-12-10 15:24:12,746 | INFO    | pipeline | Input file: /part2_python/data/raw/Metro_Interstate_Traffic_Volume.csv
+2026-12-10 15:24:12,746 | INFO    | pipeline | Cleaned data will be saved to: /part2_python/data/processed/traffic_clean.csv
+2026-12-10 15:24:12,746 | INFO    | pipeline | Log file: /part2_python/06_pipeline_log/pipeline.log
+2026-12-10 15:24:12,825 | INFO    | pipeline | Loaded raw file Metro_Interstate_Traffic_Volume.csv: 48204 rows, 9 columns
+2026-12-10 15:24:12,827 | INFO    | pipeline | Schema check passed: all 9 expected columns are present
+2026-12-10 15:24:12,837 | INFO    | pipeline | Input file SHA-256: 749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e
+2026-12-10 15:24:12,860 | INFO    | pipeline | Spacing in holiday: 0 rows affected
+2026-12-10 15:24:12,881 | INFO    | pipeline | Spacing in weather_main: 0 rows affected
+2026-12-10 15:24:12,911 | INFO    | pipeline | Spacing in weather_description: 0 rows affected
+2026-12-10 15:24:12,919 | WARNING | pipeline | Capitals in weather_description: 1730 rows affected. Reason: changed to lower case
+2026-12-10 15:24:12,928 | INFO    | pipeline | Capitals in weather_main: 0 rows affected
+2026-12-10 15:24:12,935 | WARNING | pipeline | Holiday label: 48143 rows affected. Reason: 'None' renamed to 'No Holiday'
+2026-12-10 15:24:12,941 | INFO    | pipeline | Missing text in holiday: 0 rows affected
+2026-12-10 15:24:12,946 | INFO    | pipeline | Missing text in weather_main: 0 rows affected
+2026-12-10 15:24:12,952 | INFO    | pipeline | Missing text in weather_description: 0 rows affected
+2026-12-10 15:24:12,969 | INFO    | pipeline | Date check (rows dropped): 0 rows affected
+2026-12-10 15:24:12,992 | INFO    | pipeline | Number check for temp: 0 rows affected
+2026-12-10 15:24:13,005 | INFO    | pipeline | Number check for rain_1h: 0 rows affected
+2026-12-10 15:24:13,018 | INFO    | pipeline | Number check for snow_1h: 0 rows affected
+2026-12-10 15:24:13,036 | INFO    | pipeline | Number check for clouds_all: 0 rows affected
+2026-12-10 15:24:13,054 | INFO    | pipeline | Number check for traffic_volume: 0 rows affected
+2026-12-10 15:24:13,056 | INFO    | pipeline | Traffic count check (rows dropped): 0 rows affected
+2026-12-10 15:24:13,077 | WARNING | pipeline | Exact duplicates (rows dropped): 17 rows affected. Reason: identical to an earlier row after the text was tidied
+2026-12-10 15:24:13,081 | WARNING | pipeline | Data issue: 7612 extra rows share a date_time with another row. Reason kept: they are not exact duplicates
+2026-12-10 15:24:13,083 | WARNING | pipeline | Impossible values in temp: 10 rows affected. Reason: outside 213.15 to 333.15, so marked missing before imputing
+2026-12-10 15:24:13,084 | WARNING | pipeline | Impossible values in rain_1h: 1 rows affected. Reason: outside 0.0 to 305.0, so marked missing before imputing
+2026-12-10 15:24:13,085 | INFO    | pipeline | Impossible values in snow_1h: 0 rows affected
+2026-12-10 15:24:13,085 | INFO    | pipeline | Impossible values in clouds_all: 0 rows affected
+2026-12-10 15:24:13,088 | WARNING | pipeline | Zero traffic (flagged, values kept): 2 rows affected. Reason: may be real or a fault, so review is needed
+2026-12-10 15:24:13,092 | WARNING | pipeline | Imputed temp for 2014-01: 4 rows affected, new value 261.29. Reason: missing or impossible reading, filled with median of the same year and month
+2026-12-10 15:24:13,093 | WARNING | pipeline | Imputed temp for 2014-02: 6 rows affected, new value 259.50. Reason: missing or impossible reading, filled with median of the same year and month
+2026-12-10 15:24:13,094 | WARNING | pipeline | Imputed rain_1h for 2016-07: 1 rows affected, new value 0.00. Reason: missing or impossible reading, filled with median of the same year and month
+2026-12-10 15:24:13,094 | INFO    | pipeline | Imputation of snow_1h: 0 rows affected
+2026-12-10 15:24:13,095 | INFO    | pipeline | Imputation of clouds_all: 0 rows affected
+2026-12-10 15:24:13,110 | INFO    | pipeline | Duplicates after imputation (rows dropped): 0 rows affected
+2026-12-10 15:24:13,117 | INFO    | pipeline | Final validation passed: 48187 rows are ready to save
+2026-12-10 15:24:13,258 | INFO    | pipeline | Saved cleaned data to traffic_clean.csv: 48187 rows, 14 columns
+2026-12-10 15:24:13,261 | INFO    | pipeline | Output file SHA-256: 18c90f6c369c2e98b90be9a48a97cad53fdec5193a20c65d336fd4c6e91bfebf
+2026-12-10 15:24:13,538 | INFO    | feature_engineering | Feature engineering started: input shape is 48187 rows x 14 columns
+2026-12-10 15:24:13,540 | INFO    | feature_engineering | Converted 5 True/False columns to 0/1: ['traffic_zero_flag', 'temp_imputed', 'rain_1h_imputed', 'snow_1h_imputed', 'clouds_all_imputed']
+2026-12-10 15:24:13,554 | INFO    | feature_engineering | Time features added: 61 holiday labels were spread over 1409 holiday rows on 53 dates
+2026-12-10 15:24:13,554 | INFO    | feature_engineering | Weekend rows: 13700 of 48187
+2026-12-10 15:24:13,570 | INFO    | feature_engineering | Combined 2 rare weather types into 'Other' (fewer than 100 rows each): ['Smoke', 'Squall']
+2026-12-10 15:24:13,575 | INFO    | feature_engineering | Weather features added: 10 one-hot columns and 5 indicator columns
+2026-12-10 15:24:13,588 | INFO    | feature_engineering | Scaled features added: temp_c_zscore, clouds_all_minmax, rain_1h_log_minmax
+2026-12-10 15:24:13,594 | INFO    | feature_engineering | Congestion target added (Low < Q1, Medium Q1 to Q3, High > Q3): Low 25.0%, Medium 50.0%, High 25.0%
+2026-12-10 15:24:13,597 | INFO    | feature_engineering | Feature engineering finished: output shape is 48187 rows x 48 columns (34 new columns)
+2026-12-10 15:24:14,140 | INFO    | feature_engineering | Saved features to traffic_features.csv: 48187 rows, 48 columns
+2026-12-10 15:24:14,140 | INFO    | visualizations | Drawing figures from 48187 rows into /part2_python/05_figures
+2026-12-10 15:24:14,260 | INFO    | visualizations | Saved figure to /part2_python/05_figures/fig01_hourly_demand_weekday_weekend.png
+2026-12-10 15:24:14,403 | INFO    | visualizations | Saved figure to /part2_python/05_figures/fig02_day_of_week.png
+2026-12-10 15:24:14,483 | INFO    | visualizations | Saved figure to /part2_python/05_figures/fig03_traffic_distribution.png
+2026-12-10 15:24:14,727 | INFO    | visualizations | Saved figure to /part2_python/05_figures/fig04_temperature_vs_traffic.png
+2026-12-10 15:24:14,867 | INFO    | visualizations | Saved figure to /part2_python/05_figures/fig05_weather_vs_traffic.png
+2026-12-10 15:24:14,969 | INFO    | visualizations | Saved figure to /part2_python/05_figures/fig06_congestion_by_day_and_hour.png
+2026-12-10 15:24:14,970 | INFO    | visualizations | Saved figure interpretations to /part2_python/05_figures/figure_interpretations.md
+2026-12-10 15:24:14,970 | INFO    | visualizations | All 6 figures were saved
+2026-12-10 15:24:14,971 | INFO    | pipeline | Pipeline finished successfully

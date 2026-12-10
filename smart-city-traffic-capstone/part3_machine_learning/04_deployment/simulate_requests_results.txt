@@ -1,0 +1,58 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Service health (GET /health)
+----------------------------
+status                                                              ok
+regressor                  traffic-volume-regressor v2 (random_forest)
+classifier           proxy-risk-classifier v3 (hist_gradient_boosting)
+input data file           data/raw/Metro_Interstate_Traffic_Volume.csv
+input data rows                                                  48204
+input data sha256                                     749c90d720360a42
+input data source               already in data/raw/, download skipped
+
+Outcome
+-------
+13 of 13 requests returned the expected status code: 10 answered (HTTP 200), 3 bad inputs rejected (HTTP 422)
+
+Simulated API requests
+----------------------
+ No.        endpoint                                          purpose  expected  got  ok                                                 result
+   1         /health                                    service is up       200  200 yes        ok; traffic-volume-regressor v2 (random_forest)
+   2 /predict/volume        Tuesday 08:00, clear, June: expect Severe       200  200 yes                                    5,826 veh/h, Severe
+   3 /predict/volume                        Tuesday 03:00: expect Low       200  200 yes                                         360 veh/h, Low
+   4 /predict/volume                Saturday 14:00: weekend afternoon       200  200 yes                                      4,611 veh/h, High
+   5 /predict/volume Christmas Day 08:00 in snow: holiday, much lower       200  200 yes                                    3,009 veh/h, Medium
+   6   /predict/risk      weekday peak in snow: expect high_risk true       200  200 yes                                p=0.644, high_risk=True
+   7   /predict/risk         same hour, clear: expect high_risk false       200  200 yes                               p=0.000, high_risk=False
+   8   /predict/risk          02:00 in fog: low traffic, expect false       200  200 yes                               p=0.000, high_risk=False
+   9      /recommend        weekday in January with snow, 07:00-18:00       200  200 yes                        best 10:00-11:00 (~4,139 veh/h)
+  10      /recommend                     summer Saturday, 2-hour trip       200  200 yes                        best 06:00-08:00 (~1,605 veh/h)
+  11 /predict/volume temperature 95 C (Fahrenheit by mistake): reject       422  422 yes                               validation error: temp_c
+  12   /predict/risk                     unknown weather type: reject       422  422 yes                         validation error: weather_main
+  13      /recommend             trip would run past midnight: reject       422  422 yes trip would run past midnight; lower latest or duration
+
+Example /recommend answer (weekday in January with snow, 07:00-18:00)
+---------------------------------------------------------------------
+For a weekday journey in January with snow, consider travelling between 10:00 and 11:00, when the corridor typically carries about 4,139 vehicles an hour, roughly 29% less than the busiest option (16:00-17:00, about 5,815). If that does not suit, 11:00-12:00 or 18:00-19:00 are the next quietest. With snow, the busy hours (07:00, 08:00, 09:00, 10:00, 11:00, 12:00...) match our high-risk proxy (heavy traffic in poor weather), so allow extra time. This is not an accident forecast.
+
+Prediction log (04_deployment/logs/predictions.jsonl)
+-----------------------------------------------------
+ No.  endpoint  records
+   1    volume        4
+   2      risk        3
+   3 recommend        3
+
+Files written
+-------------
+ No.                                 file
+   1   04_deployment/simulation_output.md
+   2 04_deployment/logs/predictions.jsonl

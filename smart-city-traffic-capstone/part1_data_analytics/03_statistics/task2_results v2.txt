@@ -1,0 +1,94 @@
+
+=== 2.1a Mean (the simple average) ===
+total_rows  mean_traffic
+----------  ------------
+48204       3259.82     
+
+=== 2.1b Median (the middle value) ===
+median_traffic
+--------------
+3380.0        
+
+=== 2.1c Variance and standard deviation (population) ===
+variance_traffic  std_dev_traffic
+----------------  ---------------
+3947533.43        1986.84        
+
+=== 2.1d Range (highest minus lowest) ===
+lowest_traffic  highest_traffic  traffic_range
+--------------  ---------------  -------------
+0               7280             7280         
+
+=== 2.1e Extra context: where do the quarter points fall? ===
+quarter_number  total_rows  lowest_traffic  highest_traffic
+--------------  ----------  --------------  ---------------
+1               12051       0               1193           
+2               12051       1193            3380           
+3               12051       3380            4933           
+4               12051       4933            7280           
+
+=== 2.2a Pearson correlation: is there a straight-line pattern? ===
+pearson_r  r_squared  r_squared_pct
+---------  ---------  -------------
+0.1303     0.017      1.7          
+
+=== 2.2b Spearman correlation: do the rankings move together? ===
+spearman_rho
+------------
+0.1329      
+
+=== 2.2c Time of day: temperature and traffic both change with it ===
+hour_of_day  total_rows  average_temp_k  average_traffic
+-----------  ----------  --------------  ---------------
+00           2037        279.91          835.0          
+01           2049        279.53          516.0          
+02           2019        279.35          388.0          
+03           2025        278.94          371.0          
+04           2091        278.51          703.0          
+05           2063        278.53          2095.0         
+06           2087        278.34          4141.0         
+07           2079        278.5           4740.0         
+08           2080        278.66          4587.0         
+09           2018        279.67          4385.0         
+10           2078        280.59          4185.0         
+11           1952        281.93          4466.0         
+12           1955        282.86          4718.0         
+13           1905        283.44          4715.0         
+14           1969        284.25          4932.0         
+15           1934        284.56          5241.0         
+16           1988        284.5           5664.0         
+17           1933        284.41          5310.0         
+18           1986        284.37          4264.0         
+19           1961        283.45          3276.0         
+20           1979        282.65          2835.0         
+21           1982        281.84          2669.0         
+22           1994        280.99          2199.0         
+23           2040        280.39          1469.0         
+
+=== 2.2d Pearson correlation within each hour of the day ===
+hour_of_day  pearson_r
+-----------  ---------
+00           0.1391   
+01           0.1293   
+02           0.0963   
+03           0.1063   
+04           0.093    
+05           0.0942   
+06           0.0667   
+07           0.0775   
+08           0.1139   
+09           0.0967   
+10           0.187    
+11           0.1853   
+12           0.1548   
+13           0.1128   
+14           0.1159   
+15           0.104    
+16           0.0999   
+17           0.0907   
+18           0.1956   
+19           0.3467   
+20           0.3935   
+21           0.1823   
+22           0.0499   
+23           0.1305   

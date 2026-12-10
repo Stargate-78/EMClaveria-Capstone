@@ -1,0 +1,75 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+First five rows of the input data
+---------------------------------
+  holiday    temp  rain_1h  snow_1h  clouds_all weather_main weather_description            date_time  traffic_volume
+0     NaN  288.28      0.0      0.0          40       Clouds    scattered clouds  2012-10-02 09:00:00            5545
+1     NaN  289.36      0.0      0.0          75       Clouds       broken clouds  2012-10-02 10:00:00            4516
+2     NaN  289.58      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 11:00:00            4767
+3     NaN  290.13      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 12:00:00            5026
+4     NaN  291.14      0.0      0.0          75       Clouds       broken clouds  2012-10-02 13:00:00            4918
+
+LSTM windows and epochs
+-----------------------
+Windows: {'train': 14388, 'valid': 6179, 'test': 8304}. Epochs run: 31.
+
+Next-hour forecasts on the test year: LSTM vs baselines
+-------------------------------------------------------
+ No.                                     model     mae     rmse    r2  train_seconds
+   1                   persistence (last hour) 588.710  816.799 0.829            NaN
+   2      seasonal naive (same hour yesterday) 567.829 1027.843 0.730            NaN
+   3 gradient boosting + lags (SHAP surrogate) 147.364  229.807 0.986          0.911
+   4                     LSTM (24-hour window) 157.680  239.925 0.985         23.453
+
+Chart: LSTM training curve
+--------------------------
+[chart: 02_models/figures/t3_lstm_training_curve.png]
+
+Chart: next-hour forecasts for one test week
+--------------------------------------------
+[chart: 02_models/figures/t3_lstm_sample_week.png]
+
+Chart: SHAP values, next-hour surrogate
+---------------------------------------
+[chart: 02_models/figures/t3_shap_next_hour_beeswarm.png]
+
+Chart: SHAP explanation of one next-hour forecast
+-------------------------------------------------
+[chart: 02_models/figures/t3_shap_next_hour_example_waterfall.png]
+
+Chart: LSTM permutation importance
+----------------------------------
+[chart: 02_models/figures/t3_lstm_permutation_importance.png]
+
+LSTM permutation importance (top 8)
+-----------------------------------
+ No.         feature  mae_increase
+   1     past_volume      1461.124
+   2   past_hour_sin       392.323
+   3   past_hour_cos       252.040
+   4   next_hour_cos       243.534
+   5   next_hour_sin       194.499
+   6    past_dow_sin        96.400
+   7    past_dow_cos        28.797
+   8 next_is_weekend        22.092
+
+Chart: SHAP values, Task 1 volume model
+---------------------------------------
+[chart: 02_models/figures/t3_shap_task1_volume_beeswarm.png]
+
+Chart: SHAP values, Task 1 proxy-risk model
+-------------------------------------------
+[chart: 02_models/figures/t3_shap_task1_risk_beeswarm.png]
+
+Chart: SHAP explanation of one snowy-morning risk prediction
+------------------------------------------------------------
+[chart: 02_models/figures/t3_shap_task1_risk_example_waterfall.png]

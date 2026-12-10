@@ -1,0 +1,59 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Data cleaning audit
+-------------------
+raw_rows                                                                               48204
+exact_duplicates_dropped                                                                  17
+temp_zero_fixed                                                                           10
+rain_capped                                                                                1
+zero_volume_rows_kept                                                                      2
+hourly_rows                                                                            40575
+data_sha256                 749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e
+
+Congestion thresholds (vehicles/hour): training period vs whole data
+--------------------------------------------------------------------
+    training period  whole data
+q1           1204.0      1248.0
+q2           3339.0      3427.0
+q3           4932.0      4952.0
+
+Modelling table by split (chronological)
+----------------------------------------
+ No. split  hours               start                 end  mean_volume  high_risk_rate
+   1 train  25329 2012-10-02 09:00:00 2016-12-31 23:00:00     3252.512           0.072
+   2 valid   6513 2017-01-01 00:00:00 2017-09-30 23:00:00     3395.131           0.081
+   3  test   8733 2017-10-01 00:00:00 2018-09-30 23:00:00     3323.346           0.099
+
+Congestion category share by split
+----------------------------------
+ No. split   Low  Medium  High  Severe
+   1 train 0.250   0.250 0.250   0.250
+   2 valid 0.234   0.227 0.274   0.265
+   3  test 0.240   0.239 0.261   0.260
+
+Proxy high-risk hours by weather type
+-------------------------------------
+ No. weather_main  high_risk_hours
+   1         Snow             1298
+   2         Mist              740
+   3         Haze              490
+   4 Thunderstorm              446
+   5          Fog              246
+   6        Smoke               10
+   7       Squall                1
+
+Files written
+-------------
+ No.                                           file
+   1             data/processed/model_table.parquet
+   2 02_models/artifacts/congestion_thresholds.json
+   3              02_models/results/data_audit.json

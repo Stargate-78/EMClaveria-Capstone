@@ -1,0 +1,72 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Trip request
+------------
+day_type          weekday
+month                   1
+weather              Snow
+temp_c                  -
+earliest                6
+latest                 21
+duration_hours          1
+travel_date             -
+
+Recommendation
+--------------
+For a weekday journey in January with snow, consider travelling between 21:00 and 22:00, when the corridor typically carries about 2,339 vehicles an hour, roughly 60% less than the busiest option (16:00-17:00, about 5,815). If that does not suit, 20:00-21:00 or 19:00-20:00 are the next quietest. If you need to travel during the day, 10:00-11:00 is the quietest daytime slot (about 4,139 vehicles an hour). With snow, the busy hours (06:00, 07:00, 08:00, 09:00, 10:00, 11:00...) match our high-risk proxy (heavy traffic in poor weather), so allow extra time. This is not an accident forecast.
+
+Quietest windows
+----------------
+ No. start   end  expected_volume  proxy_risk_flag
+   1 21:00 22:00             2339            False
+   2 20:00 21:00             2521            False
+   3 19:00 20:00             3032            False
+
+Quietest daytime window (09:00-17:00)
+-------------------------------------
+10:00-11:00, about 4,139 vehicles/hour
+
+Busiest window to avoid
+-----------------------
+16:00-17:00, about 5,815 vehicles/hour
+
+Hours meeting the proxy high-risk definition
+--------------------------------------------
+06:00, 07:00, 08:00, 09:00, 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, 16:00, 17:00, 18:00
+
+24-hour profile (expected volume, typical range from history, proxy-risk probability)
+-------------------------------------------------------------------------------------
+ No.  hour  expected_volume  typical_low  typical_median  typical_high  risk_probability
+   1 00:00              560          544             622           704             0.000
+   2 01:00              353          339             382           435             0.000
+   3 02:00              287          261             288           330             0.000
+   4 03:00              368          334             355           382             0.000
+   5 04:00              821          787             836           876             0.000
+   6 05:00             2478         2605            2746          2880             0.000
+   7 06:00             5107         5366            5601          5804             0.989
+   8 07:00             5488         5990            6364          6644             0.990
+   9 08:00             5185         5415            5789          6050             0.989
+  10 09:00             4525         4784            5061          5255             0.990
+  11 10:00             4139         4277            4482          4664             0.991
+  12 11:00             4253         4494            4725          4956             0.996
+  13 12:00             4359         4706            4934          5154             0.996
+  14 13:00             4365         4725            4945          5180             0.997
+  15 14:00             4811         5052            5284          5508             0.997
+  16 15:00             5252         5518            5741          5947             0.997
+  17 16:00             5815         6139            6390          6598             0.997
+  18 17:00             5549         5712            6015          6235             0.981
+  19 18:00             4263         4312            4566          4775             0.973
+  20 19:00             3032         3124            3362          3589             0.256
+  21 20:00             2521         2673            2892          3137             0.020
+  22 21:00             2339         2406            2682          3010             0.022
+  23 22:00             1650         1700            2025          2519             0.024
+  24 23:00             1028         1049            1222          1634             0.004

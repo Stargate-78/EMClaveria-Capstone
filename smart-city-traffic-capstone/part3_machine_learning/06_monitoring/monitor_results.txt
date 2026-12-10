@@ -1,0 +1,72 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+Current status
+--------------
+2018-09: PASS / Normal (within limits)
+
+Model monitored
+---------------
+traffic-volume-regressor v2 (random_forest)
+
+Alert limits
+------------
+Reference MAE (validation, vehicles/hour)    219.000
+Monthly MAE alert limit (vehicles/hour)      275.300
+PSI limit, temp_c                              1.294
+PSI limit, hour                                0.250
+PSI limit, clouds_all (reported only)          2.627
+PSI limit, rain_1h (reported only)             0.312
+PSI limit, weather_group                       1.850
+PSI limit, is_holiday                          0.250
+
+Summary
+-------
+4 of 12 test months raised an ALERT (2017-11, 2017-12, 2018-01, 2018-04); 3 of 3 injected faults caught
+
+Monthly checks, test year (MAE in vehicles/hour)
+------------------------------------------------
+ No.  period  hours   mae  mae_ratio  psi_temp_c  psi_hour  psi_weather_group  psi_is_holiday status                          reasons
+   1 2017-10    744 222.0       1.01       0.066     0.002              0.172           0.000   PASS                    within limits
+   2 2017-11    716 290.8       1.33       0.358     0.001              0.121           0.000  ALERT error drift: MAE 291 > limit 275
+   3 2017-12    740 342.2       1.56       0.338     0.000              0.191           0.000  ALERT error drift: MAE 342 > limit 275
+   4 2018-01    742 311.0       1.42       0.076     0.002              0.357           0.005  ALERT error drift: MAE 311 > limit 275
+   5 2018-02    672 242.4       1.11       0.046     0.001              0.349           0.000   PASS                    within limits
+   6 2018-03    733 219.3       1.00       0.536     0.003              0.332           0.000   PASS                    within limits
+   7 2018-04    720 309.6       1.41       0.390     0.001              0.611           0.000  ALERT error drift: MAE 310 > limit 275
+   8 2018-05    743 183.3       0.84       0.521     0.000              0.148           0.000   PASS                    within limits
+   9 2018-06    719 161.6       0.74       0.303     0.002              0.079           0.000   PASS                    within limits
+  10 2018-07    744 193.2       0.88       0.030     0.000              0.086           0.002   PASS                    within limits
+  11 2018-08    740 169.5       0.77       0.088     0.000              0.399           0.000   PASS                    within limits
+  12 2018-09    720 177.4       0.81       0.120     0.002              0.205           0.001   PASS                    within limits
+
+Injected faults on the latest month (all should ALERT)
+------------------------------------------------------
+ No.                              fault    mae  psi_temp_c  psi_weather_group status                                      reasons
+   1     temperature sent in Fahrenheit  197.0       8.278              0.205  ALERT        feature drift: temp_c PSI 8.28 > 1.29
+   2 detector stuck at zero for 10 days 1212.7       0.120              0.205  ALERT            error drift: MAE 1213 > limit 275
+   3     weather feed frozen on 'Clear'  182.4       0.120              4.242  ALERT feature drift: weather_group PSI 4.24 > 1.85
+
+Inputs served by the API (production log)
+-----------------------------------------
+requests                                                                                               7
+status                                                                                 INSUFFICIENT DATA
+reasons                                                                                     not assessed
+note        only 7 requests; PSI needs a few hundred before it means anything, so no PASS/ALERT is given
+
+Files written
+-------------
+ No.                                 file
+   1         06_monitoring/dashboard.html
+   2  06_monitoring/monitoring_report.csv
+   3 06_monitoring/monitoring_report.json
+   4    06_monitoring/fault_injection.csv
+   5      06_monitoring/monthly_error.png

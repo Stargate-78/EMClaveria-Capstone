@@ -1,0 +1,86 @@
+Input data loaded from Google Drive
+-----------------------------------
+Google Drive file id                                                                            1XCsq8vA2_DoUWkLB-088ymQ6dglIOKAy
+Local file                                                                           data/raw/Metro_Interstate_Traffic_Volume.csv
+Source                                                                                     already in data/raw/, download skipped
+SHA-256 check                                                                                                              passed
+Rows                                                                                                                        48204
+Columns                 holiday, temp, rain_1h, snow_1h, clouds_all, weather_main, weather_description, date_time, traffic_volume
+First hour                                                                                                    2012-10-02 09:00:00
+Last hour                                                                                                     2018-09-30 23:00:00
+
+First five rows of the input data
+---------------------------------
+  holiday    temp  rain_1h  snow_1h  clouds_all weather_main weather_description            date_time  traffic_volume
+0     NaN  288.28      0.0      0.0          40       Clouds    scattered clouds  2012-10-02 09:00:00            5545
+1     NaN  289.36      0.0      0.0          75       Clouds       broken clouds  2012-10-02 10:00:00            4516
+2     NaN  289.58      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 11:00:00            4767
+3     NaN  290.13      0.0      0.0          90       Clouds     overcast clouds  2012-10-02 12:00:00            5026
+4     NaN  291.14      0.0      0.0          75       Clouds       broken clouds  2012-10-02 13:00:00            4918
+
+Chart: choosing k (inertia and silhouette)
+------------------------------------------
+[chart: 02_models/figures/t2_kmeans_choose_k.png]
+
+K-means: inertia and silhouette for k = 2 to 10
+-----------------------------------------------
+ No.  k    inertia  silhouette
+   1  2 181309.729       0.255
+   2  3 154272.916       0.261
+   3  4 137048.766       0.257
+   4  5 121207.064       0.267
+   5  6 108036.623       0.253
+   6  7  97961.624       0.267
+   7  8  90031.873       0.262
+   8  9  83843.946       0.271
+   9 10  78737.452       0.269
+
+K-means cluster profiles
+------------------------
+ No.  cluster                                         description  hours  share_of_hours  mean_volume  working_day_share  bad_weather_share  mean_temp_c top_weather
+   1        5                very heavy working-day (06:00-11:59)   6408           0.158     5212.548              0.998              0.000        4.919      Clouds
+   2        4 very heavy working-day, rain/snow/fog (06:00-15:59)   3747           0.092     4990.943              0.851              1.000        6.639        Rain
+   3        3                very heavy working-day (13:00-19:59)   7039           0.173     4945.958              1.000              0.033       15.697      Clouds
+   4        2                 heavy weekend/holiday (10:00-19:59)   5812           0.143     3959.628              0.000              0.099       12.404      Clouds
+   5        6        light mixed-day, rain/snow/fog (20:00-04:59)   4079           0.101     1471.170              0.707              1.000        7.551        Rain
+   6        1                     light working-day (21:00-04:59)   8269           0.204     1328.800              1.000              0.000        4.989       Clear
+   7        0                 light weekend/holiday (22:00-07:59)   5221           0.129     1263.812              0.000              0.066        4.377       Clear
+
+Chart: K-means clusters by hour and volume
+------------------------------------------
+[chart: 02_models/figures/t2_kmeans_clusters.png]
+
+Highest-lift association rules
+------------------------------
+ No.                                                                                   rule  support  confidence  lift
+   1               day=Weekend AND season=Winter AND time=Night (00-05)  =>  congestion=Low    0.016       0.934 3.803
+   2      day=Weekend AND temp=Freezing (-10-0C) AND time=Night (00-05)  =>  congestion=Low    0.014       0.927 3.774
+   3      day=Weekday AND temp=Mild (0-15C) AND time=AM peak (06-09)  =>  congestion=Severe    0.038       0.925 3.636
+   4            day=Weekend AND season=Summer AND time=PM peak (15-18)  =>  congestion=High    0.012       0.931 3.635
+   5          day=Weekday AND season=Autumn AND time=AM peak (06-09)  =>  congestion=Severe    0.023       0.922 3.623
+   6          day=Weekday AND season=Spring AND time=AM peak (06-09)  =>  congestion=Severe    0.027       0.920 3.617
+   7                                 day=Weekend AND time=Night (00-05)  =>  congestion=Low    0.063       0.882 3.592
+   8 day=Weekday AND time=AM peak (06-09) AND weather=Low visibility  =>  congestion=Severe    0.016       0.914 3.591
+   9         day=Weekend AND temp=Warm (>15C) AND time=PM peak (15-18)  =>  congestion=High    0.021       0.917 3.579
+  10                                time=Night (00-05) AND weather=Snow  =>  congestion=Low    0.016       0.871 3.546
+  11   day=Weekday AND time=AM peak (06-09) AND weather=Rain/Drizzle  =>  congestion=Severe    0.013       0.888 3.489
+  12                                                 time=Night (00-05)  =>  congestion=Low    0.213       0.849 3.457
+  13             day=Weekend AND season=Summer AND time=Midday (10-14)  =>  congestion=High    0.014       0.874 3.410
+  14                 temp=Very cold (<-10C) AND time=Evening (19-23)  =>  congestion=Medium    0.016       0.788 3.229
+  15                           time=Evening (19-23) AND weather=Snow  =>  congestion=Medium    0.010       0.782 3.204
+  16                          season=Winter AND time=Evening (19-23)  =>  congestion=Medium    0.039       0.778 3.192
+
+Association rules in plain language
+-----------------------------------
+- On a weekend at night (00:00-05:59) in winter, volume falls in the Low band 93% of the time. That is 3.8x the Low rate for a random hour.
+- On a weekend at night (00:00-05:59) when it is freezing, volume falls in the Low band 93% of the time. That is 3.8x the Low rate for a random hour.
+- On a weekday during the morning peak (06:00-09:59) when it is mild, volume falls in the Severe band 93% of the time. That is 3.6x the Severe rate for a random hour.
+- On a weekend during the afternoon peak (15:00-18:59) in summer, volume falls in the High band 93% of the time. That is 3.6x the High rate for a random hour.
+- On a weekday during the morning peak (06:00-09:59) in autumn, volume falls in the Severe band 92% of the time. That is 3.6x the Severe rate for a random hour.
+- On a weekday during the morning peak (06:00-09:59) in spring, volume falls in the Severe band 92% of the time. That is 3.6x the Severe rate for a random hour.
+- On a weekend at night (00:00-05:59), volume falls in the Low band 88% of the time. That is 3.6x the Low rate for a random hour.
+- On a weekday during the morning peak (06:00-09:59) with low visibility weather, volume falls in the Severe band 91% of the time. That is 3.6x the Severe rate for a random hour.
+
+Chart: highest-lift association rules
+-------------------------------------
+[chart: 02_models/figures/t2_association_rules_top.png]
